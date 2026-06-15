@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050d18" />
+    <meta name="description" content="EcoViz — Global Energy Dashboard. Visualize energy consumption, renewable share, and carbon emissions across 12 countries with 3D globe and interactive charts." />
+    <meta property="og:title" content="EcoViz — Global Energy Dashboard" />
+    <meta property="og:description" content="Interactive 3D energy visualization across 12 countries, 2018–2023." />
+    <meta property="og:type" content="website" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>EcoViz — Global Energy Dashboard</title>
+
+    <!-- Prevent FOUC: apply theme class synchronously before React loads -->
+    <script>
+      (function() {
+        var stored = localStorage.getItem('ecoviz-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.add(theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
